@@ -3,7 +3,15 @@ import gsap from "gsap";
 import HeroExperience from "../Components/Models/hero_models/HeroExperience.jsx";
 import { words } from "../Constants/Constant";
 import Button from "../Components/button.jsx";
+import AnimatedCounter from "./AnimatedCounter.jsx";
 const Hero = () => {
+  const handleScroll = (e) => {
+    e.preventDefault();
+    const target = document.getElementById("counter");
+    const offset = window.innerHeight * 0.15; // Leave a bit of space at the top
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: "smooth" });
+  };
   useGSAP(() => {
     gsap.fromTo(
       ".hero-text h1",
@@ -15,57 +23,61 @@ const Hero = () => {
     );
   });
   return (
-    <section id="hero" className="relative overflow-hidden">
-      <div className="absolute top-0 left-0 z-10">
-        <img src="/public/images/bg.png" alt="dots" />
-      </div>
+    <>
+      <section id="hero" className="relative overflow-hidden">
+        <div className="absolute top-0 left-0 z-10">
+          <img src="/public/images/bg.png" alt="dots" />
+        </div>
 
-      <div className="hero-layout">
-        {/**left section */}
-        <header className="flex flex-col justify-center md:w-full w-screen md:px-20 px-5">
-          <div className="flex flex-col gap-7">
-            <div className="hero-text">
-              <h1>
-                Shaping
-                <div className="slide">
-                  <div className="wrapper">
-                    {words.map((word, index) => (
-                      <span
-                        key={index}
-                        className="flex items-center md:gap-3 gap-1 pb-2"
-                      >
-                        <img
-                          src={word.imgPath}
-                          className="xl:size-12 md:size-10 size-7 md:p-2  p-1  rounded-full bg-white-50 "
-                          alt={word.text}
-                        />
-                        <span>{word.text}</span>
-                      </span>
-                    ))}
+        <div className="hero-layout">
+          {/**left section */}
+          <header className="flex flex-col justify-center md:w-full w-screen md:px-20 px-5">
+            <div className="flex flex-col gap-7">
+              <div className="hero-text">
+                <h1>
+                  Shaping
+                  <div className="slide">
+                    <div className="wrapper">
+                      {words.map((word, index) => (
+                        <span
+                          key={index}
+                          className="flex items-center md:gap-3 gap-1 pb-2"
+                        >
+                          <img
+                            src={word.imgPath}
+                            className="xl:size-12 md:size-10 size-7 md:p-2  p-1  rounded-full bg-white-50 "
+                            alt={word.text}
+                          />
+                          <span>{word.text}</span>
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </h1>
-              <h1>into Real Projects</h1>
-              <h1>that Deliver Results</h1>
+                </h1>
+                <h1>into Real Projects</h1>
+                <h1>that Deliver Results</h1>
+              </div>
+              <p className="text-white-50 md:text-xl relativee z-10">
+                Hi, I'm Abdelrahman and i love building projects
+              </p>
+              <Button
+                onClick={handleScroll}
+                className="w-60 md:w-80 h-12 md:h-16 "
+                id="button"
+                text="See my work"
+              />
             </div>
-            <p className="text-white-50 md:text-xl relativee z-10">
-              Hi, I'm Abdelrahman and i love building projects
-            </p>
-            <Button
-              className="w-60 md:w-80 h-12 md:h-16 "
-              id="button"
-              text="See my work"
-            />
-          </div>
-        </header>
-        {/**right section */}
-        <figure>
-          <div className="hero-3d-layout">
-            <HeroExperience />
-          </div>
-        </figure>
-      </div>
-    </section>
+          </header>
+          {/**right section */}
+          <figure>
+            <div className="hero-3d-layout">
+              <HeroExperience />
+            </div>
+          </figure>
+        </div>
+      </section>
+      <AnimatedCounter />
+    </>
   );
 };
 

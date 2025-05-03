@@ -1,6 +1,6 @@
-const Button = ({ className, text }) => {
+const Button = ({ className, text, onClick }) => {
   return (
-    <a className={`${className ?? ""}cta-wrapper`}>
+    <a onClick={onClick} className={`${className ?? ""}cta-wrapper`}>
       <div className="cta-button group">
         <div className="bg-circle" />
 
