@@ -8,7 +8,7 @@ const Hero = () => {
   const handleScroll = (e) => {
     e.preventDefault();
     const target = document.getElementById("counter");
-    const offset = window.innerHeight * 0.15; // Leave a bit of space at the top
+    const offset = window.innerHeight * 0.15;
     const top = target.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top, behavior: "smooth" });
   };
@@ -26,7 +26,7 @@ const Hero = () => {
     <>
       <section id="hero" className="relative overflow-hidden">
         <div className="absolute top-0 left-0 z-10">
-          <img src="/public/images/bg.png" alt="dots" />
+          <img src="/images/bg.png" alt="dots" />
         </div>
 
         <div className="hero-layout">
@@ -57,8 +57,10 @@ const Hero = () => {
                 <h1>into Real Projects</h1>
                 <h1>that Deliver Results</h1>
               </div>
-              <p className="text-white-50 md:text-xl relativee z-10">
-                Hi, I'm Abdelrahman and i love building projects
+              <p className="text-white-50 md:text-xl relativee z-10 w-[550px] text-start">
+                i'm Abdelrahman Tayara a front-end developer <br />
+                with the mind of a coder and the speed of a plane <br />{" "}
+                building tomorrow’s web today.
               </p>
               <Button
                 onClick={handleScroll}

@@ -12,9 +12,10 @@ const navLinks = [
       link: "#skills",
     },
     {
-      name: "Testimonials",
-      link: "#testimonials",
+      name: "Contact me",
+      link: "#contact",
     },
+   
   ];
   
   const words = [
@@ -29,10 +30,9 @@ const navLinks = [
   ];
   
   const counterItems = [
-    { value: 15, suffix: "+", label: "Years of Experience" },
-    { value: 200, suffix: "+", label: "Satisfied Clients" },
-    { value: 108, suffix: "+", label: "Completed Projects" },
-    { value: 90, suffix: "%", label: "Client Retention Rate" },
+    { value: 1, suffix: "+", label: "Year of Experience" },
+   
+    { value: 11, suffix: "+", label: "Completed Projects" },
   ];
   
   const logoIconsList = [
@@ -248,18 +248,25 @@ const navLinks = [
     {
       name: "insta",
       imgPath: "/images/insta.png",
+      url:"https://"
     },
     {
       name: "fb",
       imgPath: "/images/fb.png",
+            url:"https://"
+
     },
     {
       name: "x",
       imgPath: "/images/x.png",
+            url:"https://"
+
     },
     {
       name: "linkedin",
       imgPath: "/images/linkedin.png",
+            url:"https://"
+
     },
   ];
   

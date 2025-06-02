@@ -141,7 +141,7 @@ section {
       }
     }
 
-    .contact-btn {
+    .cv-btn {
       @apply flex;
 
       .inner {

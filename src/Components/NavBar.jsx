@@ -15,7 +15,7 @@ const NavBar = () => {
     <header className={`navbar ${scrolled ? "scrolled" : "not-scrolled"}`}>
       <div className="inner">
         <a href="#hero" className="logo">
-          Abdelrahman Mo.
+          Abdelrahman Tayara
         </a>
         <nav className="desktop">
           <ul>
@@ -32,9 +32,9 @@ const NavBar = () => {
             })}
           </ul>
         </nav>
-        <a href="#contact" className="contact-btn group">
+        <a href="/AbdelrahmanMohamed.pdf" download className="cv-btn group">
           <div className="inner">
-            <span>Contact me</span>
+            <span>Download CV</span>
           </div>
         </a>
       </div>
