@@ -22,7 +22,7 @@ const Footer = () => {
         <ul>
           <li>
             {" "}
-            then---- edit all data in portfolio like work , projects, and
+            then---- edit s all data in portfolio like work , projects, and
             eerything with my actual data and see
           </li>
           <li>if i can add any secton for me</li>
