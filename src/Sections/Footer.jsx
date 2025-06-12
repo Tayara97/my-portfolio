@@ -19,15 +19,7 @@ const Footer = () => {
             </a>
           ))}
         </div>
-        <ul>
-          <li>
-            {" "}
-            then---- edit s all data in portfolio like work , projects, and
-            eerything with my actual data and see
-          </li>
-          <li>if i can add any secton for me</li>
-          <li>toast for the form message</li>
-        </ul>
+
         <div className="flex flex-col justify-center">
           <p className="text-center md:text-end">
             © {new Date().getFullYear()} Abdelrahman Tayara All rights reserved.

@@ -16,12 +16,12 @@ const AnimatedCounter = () => {
       className="padding-x-lg xl:mt-0 mt-32"
       ref={counterRef}
     >
-      <div className="cards mx-auto flex gap-5 justify-center">
+      <div className="cards mx-auto flex gap-36 justify-center">
         {counterItems.map((item, index) => {
           return (
             <div
               key={index}
-              className="card w-[300px] bg-zinc-900 rounded-lg p-10 flex flex-col justify-center"
+              className="card w-[500px] bg-zinc-900 rounded-lg p-10 flex flex-col justify-center"
             >
               <div className="counter-number text-white text-5xl font-black mb-2 ">
                 <CountUp start={0} end={item.value} suffix={item.suffix} />

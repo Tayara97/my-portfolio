@@ -158,22 +158,22 @@ section {
     @apply w-full mt-20 px-5 md:px-20 py-10 md:py-20 flex items-center justify-center;
 
     .showcaselayout {
-      @apply flex xl:flex-row flex-col gap-10 justify-between;
+      @apply flex  flex-col gap-10 justify-between items-center;
     }
 
     .first-project-wrapper {
       @apply h-full flex flex-col justify-between xl:w-[60%];
 
       .image-wrapper {
-        @apply xl:h-[70vh] md:h-[50vh] h-96 relative;
+        @apply xl:h-[40vh] md:h-[50vh] h-96 relative;
 
         img {
-          @apply w-full h-full object-cover rounded-xl absolute inset-0;
+          @apply w-full h-full object-contain rounded-xl absolute inset-0;
         }
       }
 
       .text-content {
-        @apply space-y-5 mt-5;
+        @apply space-y-5 mt-5 text-center;
 
         .badges {
           @apply flex gap-2 mb-4;
@@ -271,7 +271,7 @@ section {
   }
 
   .tech-grid {
-    @apply grid xl:grid-cols-5 md:grid-cols-3 grid-cols-1 xl:gap-16 md:gap-10 gap-5 mt-16;
+    @apply grid  md:grid-cols-3 grid-cols-1 xl:gap-16 md:gap-10 gap-5 mt-16;
   }
 
   .tech-icon-wrapper {
@@ -369,10 +369,9 @@ section {
   background: linear-gradient(
     0deg,
     rgba(69, 222, 196, 0) 0%,
-    #62e0ff 25%,
+    /* #62e0ff 25%,
     #52aeff 37.51%,
-    #fd5c79 62.83%,
-    #6d45ce 92.91%
+    #fd5c79 62.83%, */ #0057da 92.91%
   );
 }
 

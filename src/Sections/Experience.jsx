@@ -3,8 +3,9 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { expCards } from "../Constants/Constant";
-import TitleHeader from "../components/HeadingTitle";
-import GlowCard from "../components/GlowCard";
+// import TitleHeader from "../components/HeadingTitle";
+import GlowCard from "../Components/GlowCard";
+import HeadingTitle from "../Components/HeadingTitle";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,7 +96,7 @@ const Experience = () => {
       className="flex-center md:mt-40 mt-20 section-padding xl:px-0"
     >
       <div className="w-full h-full md:px-20 px-5">
-        <TitleHeader
+        <HeadingTitle
           title="Professional Work Experience"
           sub="💼 My Career Overview"
         />
@@ -106,7 +107,11 @@ const Experience = () => {
                 <div className="xl:w-2/6">
                   <GlowCard card={card}>
                     <div>
-                      <img src={card.imgPath} alt="exp-img" />
+                      <img
+                        src={card.imgPath}
+                        style={{ width: "160px" }}
+                        alt="exp-img"
+                      />
                     </div>
                   </GlowCard>
                 </div>
@@ -117,8 +122,15 @@ const Experience = () => {
                       <div className="gradient-line w-1 h-full" />
                     </div>
                     <div className="expText flex xl:gap-20 md:gap-10 gap-5 relative z-20">
-                      <div className="timeline-logo">
-                        <img src={card.logoPath} alt="logo" />
+                      <div
+                        className="timeline-logo"
+                        style={{ overflow: "hidden" }}
+                      >
+                        <img
+                          src={card.logoPath}
+                          // style={{ borderRadius: "50% " }}
+                          alt="logo"
+                        />
                       </div>
                       <div>
                         <h1 className="font-semibold text-3xl">{card.title}</h1>

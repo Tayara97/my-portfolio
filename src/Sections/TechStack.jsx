@@ -40,7 +40,7 @@ const TechStack = () => {
           title={"How I Can Contribute & My Key Skills"}
           sub={"🤝What I Bring to the Table"}
         />
-        <div className="tech-grid">
+        <div className="flex justify-center items-center gap-10  mt-16">
           {techStackImgs.map((skill, index) => {
             return (
               <div
@@ -50,7 +50,11 @@ const TechStack = () => {
                 <div className="tech-card-animated-bg" />
                 <div className="tech-card-content">
                   <div className="tech-icon-wrapper">
-                    <img src={skill.imgPath} alt={skill.name} />
+                    <img
+                      src={skill.imgPath}
+                      alt={skill.name}
+                      style={{ width: "140px" }}
+                    />
                   </div>
                   <div className="padding-x w-full">
                     <p>{skill.name}</p>
