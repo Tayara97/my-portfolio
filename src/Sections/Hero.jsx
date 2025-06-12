@@ -2,7 +2,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import HeroExperience from "../Components/Models/hero_models/HeroExperience.jsx";
 import { words } from "../Constants/Constant";
-import Button from "../Components/button.jsx";
+import Button from "../Components/Button.jsx";
 import AnimatedCounter from "./AnimatedCounter.jsx";
 const Hero = () => {
   const handleScroll = (e) => {
