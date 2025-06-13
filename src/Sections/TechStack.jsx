@@ -53,7 +53,7 @@ const TechStack = () => {
                     <img
                       src={skill.imgPath}
                       alt={skill.name}
-                      style={{ width: "140px" }}
+                      style={{ width: "140px" }} loading="lazy"
                     />
                   </div>
                   <div className="padding-x w-full">

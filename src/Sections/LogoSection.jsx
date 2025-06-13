@@ -8,7 +8,7 @@ const LogoSection = () => {
       <div className="h-52">
         <div className=" md:gap-12 gap-5">
           <div className="flex-none flex-center marquee-item">
-            <img src="/images/logos/namaa-logo.png" alt="logo" />
+            <img src="/images/logos/namaa-logo.png" alt="logo" loading="lazy" />
           </div>
         </div>
       </div>

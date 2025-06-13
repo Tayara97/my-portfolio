@@ -15,7 +15,7 @@ const Footer = () => {
               key={index}
               className="icon"
             >
-              <img src={socialImg.imgPath} alt="social icon" />
+              <img src={socialImg.imgPath} alt="social icon" loading="lazy" />
             </a>
           ))}
         </div>

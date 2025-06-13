@@ -110,7 +110,7 @@ const Experience = () => {
                       <img
                         src={card.imgPath}
                         style={{ width: "160px" }}
-                        alt="exp-img"
+                        alt="exp-img" loading="lazy"
                       />
                     </div>
                   </GlowCard>
@@ -128,7 +128,7 @@ const Experience = () => {
                       >
                         <img
                           src={card.logoPath}
-                          // style={{ borderRadius: "50% " }}
+                    loading="lazy"
                           alt="logo"
                         />
                       </div>

@@ -1,6 +1,9 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import HeroExperience from "../Components/Models/hero_models/HeroExperience.jsx";
+import { lazy, Suspense } from "react";
+const HeroExperience = lazy(() =>
+  import("../Components/Models/hero_models/HeroExperience.jsx")
+);
 import { words } from "../Constants/Constant";
 import Button from "../Components/Button.jsx";
 import AnimatedCounter from "./AnimatedCounter.jsx";
@@ -13,20 +16,24 @@ const Hero = () => {
     window.scrollTo({ top, behavior: "smooth" });
   };
   useGSAP(() => {
-    gsap.fromTo(
-      ".hero-text h1",
-      {
-        y: 50,
-        opacity: 0,
-      },
-      { y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power2.inOut" }
-    );
-  });
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".hero-text h1",
+        {
+          y: 50,
+          opacity: 0,
+        },
+        { y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power2.inOut" }
+      );
+    });
+    return () => ctx.revert();
+  }, []);
+
   return (
     <>
       <section id="hero" className="relative overflow-hidden">
         <div className="absolute top-0 left-0 z-10">
-          <img src="/images/bg.png" alt="dots" />
+          <img src="/images/bg.png" alt="dots" loading="lazy" />
         </div>
 
         <div className="hero-layout">
@@ -45,6 +52,7 @@ const Hero = () => {
                         >
                           <img
                             src={word.imgPath}
+                            loading="lazy"
                             className="xl:size-12 md:size-10 size-7 md:p-2  p-1  rounded-full bg-white-50 "
                             alt={word.text}
                           />
@@ -72,9 +80,13 @@ const Hero = () => {
           </header>
           {/**right section */}
           <figure>
-            <div className="hero-3d-layout">
-              <HeroExperience />
-            </div>
+            <Suspense
+              fallback={<div className="text-white">Loading 3D...</div>}
+            >
+              <div className="hero-3d-layout">
+                <HeroExperience />
+              </div>
+            </Suspense>
           </figure>
         </div>
       </section>

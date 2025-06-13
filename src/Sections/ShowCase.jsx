@@ -43,7 +43,11 @@ const ShowCase = () => {
         <div className="showcaselayout">
           <div className="first-project-wrapper" ref={project1}>
             <div className="image-wrapper">
-              <img src="/images/attendance.png" alt="main project" />
+              <img
+                src="/images/attendance.png"
+                alt="main project"
+                loading="lazy"
+              />
             </div>
             <div className="text-content">
               <h2>Attendance Management System</h2>
@@ -58,7 +62,7 @@ const ShowCase = () => {
           <div className="project-list-wrapper">
             <div className="project" ref={project2}>
               <div className="image-wrapper">
-                <img src="/images/asset.png" alt="asset pic " />
+                <img src="/images/asset.png" alt="asset pic" loading="lazy" />
               </div>
               <div className="text-content">
                 <h2>Asset Management System</h2>

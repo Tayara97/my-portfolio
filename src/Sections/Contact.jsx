@@ -1,8 +1,10 @@
 import React, { useRef, useState } from "react";
 import HeadingTitle from "../Components/HeadingTitle";
-import ContactExperience from "../Components/Models/contact/ContactExperience";
 import emailjs from "@emailjs/browser";
-
+import { lazy, Suspense } from "react";
+const ContactExperience = lazy(() =>
+  import("../Components/Models/contact/ContactExperience")
+);
 const Contact = () => {
   const formRef = useRef(null);
   const [loading, setLoading] = useState(false);
@@ -99,7 +101,11 @@ const Contact = () => {
                       {loading ? "Sending..." : "Send Message"}
                     </p>
                     <div className="arrow-wrapper">
-                      <img src="/images/arrow-down.svg" alt="arrow" />
+                      <img
+                        src="/images/arrow-down.svg"
+                        alt="arrow"
+                        loading="lazy"
+                      />
                     </div>
                   </div>
                 </button>
@@ -108,7 +114,11 @@ const Contact = () => {
           </div>
           <div className="xl:col-span-7 min-h-96">
             <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
-              <ContactExperience />
+              <Suspense
+                fallback={<div className="text-white">Loading 3d ... </div>}
+              >
+                <ContactExperience />
+              </Suspense>
             </div>
           </div>
         </div>
