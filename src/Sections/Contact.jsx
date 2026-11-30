@@ -8,6 +8,7 @@ const ContactExperience = lazy(() =>
 const Contact = () => {
   const formRef = useRef(null);
   const [loading, setLoading] = useState(false);
+  const [requestStatus, setRequestStatus] = useState(null);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -15,12 +16,14 @@ const Contact = () => {
   });
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
+    setForm((currentForm) => ({ ...currentForm, [name]: value }));
+    setRequestStatus(null);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true); // Show loading state
+    setLoading(true);
+    setRequestStatus(null);
 
     try {
       await emailjs.sendForm(
@@ -30,12 +33,19 @@ const Contact = () => {
         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
       );
 
-      // Reset form and stop loading
       setForm({ name: "", email: "", message: "" });
+      setRequestStatus({
+        type: "success",
+        message: "Your message was sent successfully. Thank you!",
+      });
     } catch (error) {
-      console.error("EmailJS Error:", error); // Optional: show toast
+      console.error("EmailJS Error:", error);
+      setRequestStatus({
+        type: "error",
+        message: "We couldn't send your message. Please try again.",
+      });
     } finally {
-      setLoading(false); // Always stop loading, even on error
+      setLoading(false);
     }
   };
 
@@ -94,7 +104,7 @@ const Contact = () => {
                   />
                 </div>
 
-                <button type="submit">
+                <button type="submit" disabled={loading}>
                   <div className="cta-button group">
                     <div className="bg-circle" />
                     <p className="text">
@@ -109,6 +119,18 @@ const Contact = () => {
                     </div>
                   </div>
                 </button>
+                {requestStatus && (
+                  <p
+                    className={
+                      requestStatus.type === "success"
+                        ? "text-green-400"
+                        : "text-red-400"
+                    }
+                    role={requestStatus.type === "success" ? "status" : "alert"}
+                  >
+                    {requestStatus.message}
+                  </p>
+                )}
               </form>
             </div>
           </div>

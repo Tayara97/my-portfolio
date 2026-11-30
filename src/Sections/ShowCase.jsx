@@ -45,25 +45,45 @@ const ShowCase = () => {
           <div className="first-project-wrapper" ref={project1}>
             <div className="image-wrapper">
               <img
-                src="/images/attendance.png"
-                alt="main project"
+                src="/images/PRM Project.png"
+                alt="Physical Record Management project"
                 loading="lazy"
               />
             </div>
             <div className="text-content">
-              <h2>Attendance Management System</h2>
+              <h2>Physical Record Management</h2>
               <p className="text-white-50 md:text-xl">
-                Built a web-based Attendance Management System to help
-                organizations track employee attendance efficiently. The system
-                allows users to log in, mark daily attendance, view records, and
-                generate attendance
+                Built a Physical Record Management (PRM) system that helps
+                organizations organize, track, and quickly retrieve physical
+                files, making record handling more efficient.
               </p>
             </div>
           </div>
           <div className="project-list-wrapper">
             <div className="project" ref={project2}>
               <div className="image-wrapper">
-                <img src="/images/asset.png" alt="asset pic" loading="lazy" />
+                <img
+                  src="/images/attendance.png"
+                  alt="Attendance Management System"
+                  loading="lazy"
+                />
+              </div>
+              <div className="text-content">
+                <h2>Attendance Management System</h2>
+                <p className="text-white-50 md:text-xl">
+                  Built a web-based system that helps organizations track
+                  employee attendance, manage daily records, and review
+                  attendance data efficiently.
+                </p>
+              </div>
+            </div>
+            <div className="project" ref={project3}>
+              <div className="image-wrapper">
+                <img
+                  src="/images/asset.png"
+                  alt="Asset Management System"
+                  loading="lazy"
+                />
               </div>
               <div className="text-content">
                 <h2>Asset Management System</h2>
@@ -71,23 +91,6 @@ const ShowCase = () => {
                   Developed a web application for managing organizational
                   assets, allowing users to track, update, and organize asset
                   data effectively.
-                </p>
-              </div>
-            </div>
-            <div className="project" ref={project3}>
-              <div className="image-wrapper">
-                <img
-                  src="/images/PRM Project.png"
-                  alt="PRM Project pic"
-                  loading="lazy"
-                />
-              </div>
-              <div className="text-content">
-                <h2>Physical Record Management</h2>
-                <p className="text-white-50 md:text-xl">
-                  Built a Physical Record Management (PRM) system that helps
-                  organizations organize, track, and quickly retrieve physical
-                  files, making record handling more efficient.
                 </p>
               </div>
             </div>
