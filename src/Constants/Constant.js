@@ -30,7 +30,7 @@ const navLinks = [
   ];
   
   const counterItems = [
-    { value: 1, suffix: "+", label: "Year of Experience" },
+    { value: 2, suffix: "+", label: "Year of Experience" },
    
     { value: 11, suffix: "+", label: "Completed Projects" },
   ];

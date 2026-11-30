@@ -32,7 +32,11 @@ const NavBar = () => {
             })}
           </ul>
         </nav>
-        <a href="/AbdelrahmanMohamed.pdf" download className="cv-btn group">
+        <a
+          href="/Abdelrahman-Mohamed-FrontEnd.pdf"
+          download
+          className="cv-btn group"
+        >
           <div className="inner">
             <span>Download CV</span>
           </div>

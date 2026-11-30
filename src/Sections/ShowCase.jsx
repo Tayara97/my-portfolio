@@ -8,6 +8,7 @@ const ShowCase = () => {
   const section = useRef(null);
   const project1 = useRef(null);
   const project2 = useRef(null);
+  const project3 = useRef(null);
   useGSAP(() => {
     gsap.fromTo(
       section.current,
@@ -15,9 +16,9 @@ const ShowCase = () => {
         y: 50,
         opacity: 0,
       },
-      { y: 0, opacity: 1 }
+      { y: 0, opacity: 1 },
     );
-    const projects = [project1.current, project2.current];
+    const projects = [project1.current, project2.current, project3.current];
     projects.map((ele, index) => {
       gsap.fromTo(
         ele,
@@ -33,7 +34,7 @@ const ShowCase = () => {
             trigger: ele,
             start: "top bottom-=100",
           },
-        }
+        },
       );
     });
   }, []);
@@ -70,6 +71,23 @@ const ShowCase = () => {
                   Developed a web application for managing organizational
                   assets, allowing users to track, update, and organize asset
                   data effectively.
+                </p>
+              </div>
+            </div>
+            <div className="project" ref={project3}>
+              <div className="image-wrapper">
+                <img
+                  src="/images/PRM Project.png"
+                  alt="PRM Project pic"
+                  loading="lazy"
+                />
+              </div>
+              <div className="text-content">
+                <h2>Physical Record Management</h2>
+                <p className="text-white-50 md:text-xl">
+                  Built a Physical Record Management (PRM) system that helps
+                  organizations organize, track, and quickly retrieve physical
+                  files, making record handling more efficient.
                 </p>
               </div>
             </div>
